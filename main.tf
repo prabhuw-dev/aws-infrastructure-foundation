@@ -94,6 +94,7 @@ resource "aws_nat_gateway" "regional_nat" {
 module "alb" {
   source = "./modules/alb"
 
+  public_subnets = data.aws_subnets.public.ids
   private_subnets = data.aws_subnets.private.ids
   vpc_id = data.aws_vpc.main.id
 }
@@ -103,4 +104,6 @@ module "ec2" {
 
   vpc_id = data.aws_vpc.main.id
   private_subnets = data.aws_subnets.private.ids
+  alb_tg = module.alb.alb_tg
+  alb_sg = module.alb.alb_sg
 }

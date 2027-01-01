@@ -10,3 +10,11 @@ variable "ubuntu_ami" {
 variable "private_subnets" {
   type = list(string)
 }
+
+variable "alb_tg" {
+  type = string
+}
+
+variable "alb_sg" {
+  type = string
+}
