@@ -19,6 +19,7 @@ resource "aws_subnet" "public" {
 
   tags = {
     Name = "public-subnet-${each.key}"
+    Tier = "public"
   }
 }
 
@@ -30,6 +31,7 @@ resource "aws_subnet" "private" {
 
   tags = {
     Name = "private-subnet-${each.key}"
+    Tier = "private"
   }
 }
 
@@ -87,4 +89,18 @@ resource "aws_nat_gateway" "regional_nat" {
   vpc_id = aws_vpc.main.id
   availability_mode = "regional"
   depends_on = [ aws_internet_gateway.main_igw ]
+}
+
+module "alb" {
+  source = "./modules/alb"
+
+  private_subnets = data.aws_subnets.private.ids
+  vpc_id = data.aws_vpc.main.id
+}
+
+module "ec2" {
+  source = "./modules/ec2"
+
+  vpc_id = data.aws_vpc.main.id
+  private_subnets = data.aws_subnets.private.ids
 }

@@ -1,11 +1,11 @@
 ## AWS Infrastructure Foundations
 
-### 1: Network Foundations
-- **branch: 1_network_foundations**
-- *Focus: Core networking + Terraform project setup + remote state(S3)*
+### 2: Compute + Load Balancing + Security
+- **branch: 2_compute_load_balancing_security**
+- *Focus: Autoscaling, Loadbalancng, Security(Instance, ALB)*
+> Autoscaling group launces/scales EC2 instances in private subnets only. Security group on EC2 only accepts traffic from application load balancer 
 - AWS Services
-  - VPC
-  - Public & Private subnets across all the availibility zones
-  - Internet Gateway
-  - Regional NAT Gateway
-  - Route tables & associations
+  - ALB
+  - ASG
+  - Target Group
+  - IAM

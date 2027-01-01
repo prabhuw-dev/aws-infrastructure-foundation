@@ -2,7 +2,28 @@ data "aws_availability_zones" "aws_azs" {
   state = "available"
 }
 
+data "aws_vpc" "main" {}
+
 data "aws_subnets" "all" {
+  filter {
+    name = "vpc-id"
+    values = [aws_vpc.main.id]
+  }
+}
+
+data "aws_subnets" "private" {
+  filter {
+    name = "vpc-id"
+    values = [aws_vpc.main.id]
+  }
+
+  tags = {
+    Tier = "private"
+  }
+}
+
+output "aws_vpc" {
+  value = data.aws_vpc.main
 }
 
 output "availibility_zones" {
@@ -11,4 +32,8 @@ output "availibility_zones" {
 
 output "subnet_ids" {
   value = data.aws_subnets.all.ids
+}
+
+output "private_subnets" {
+  value = data.aws_subnets.private
 }
