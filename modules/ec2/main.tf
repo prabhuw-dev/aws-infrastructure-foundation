@@ -26,7 +26,7 @@ resource "aws_autoscaling_group" "ec2_asg" {
 
 resource "aws_autoscaling_attachment" "asg_attachment" {
   autoscaling_group_name = aws_autoscaling_group.ec2_asg.name
-  lb_target_group_arn = var.alb_tg.arn
+  lb_target_group_arn = var.alb_tg_arn
 }
 
 resource "aws_security_group" "ec2_sg" {
@@ -36,7 +36,7 @@ resource "aws_security_group" "ec2_sg" {
     protocol = "HTTP"
     from_port = 80
     to_port = 80
-    security_groups = [var.alb_sg.id]
+    security_groups = [var.alb_sg_id]
   }
 
   egress {

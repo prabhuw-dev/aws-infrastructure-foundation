@@ -11,10 +11,10 @@ variable "private_subnets" {
   type = list(string)
 }
 
-variable "alb_tg" {
+variable "alb_tg_arn" {
   type = string
 }
 
-variable "alb_sg" {
+variable "alb_sg_id" {
   type = string
 }

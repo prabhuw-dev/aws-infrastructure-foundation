@@ -27,25 +27,25 @@ data "aws_subnets" "private" {
 }
 
 output "aws_vpc" {
-  value = data.aws_vpc.main
+  value = aws_vpc.main
 }
 
 output "availibility_zones" {
   value = data.aws_availability_zones.aws_azs.zone_ids
 }
 
-output "subnet_ids" {
-  value = data.aws_subnets.all.ids
+output "public_subnets" {
+  value = data.aws_subnets.public
 }
 
 output "private_subnets" {
   value = data.aws_subnets.private
 }
 
-output "alb_tg" {
-  value = module.alb.alb_tg
+output "alb_tg_arn" {
+  value = module.alb.alb_tg_arn
 }
 
-output "alb_sg" {
-  value = module.alb.alb_sg
+output "alb_sg_id" {
+  value = module.alb.alb_sg_id
 }

@@ -104,6 +104,6 @@ module "ec2" {
 
   vpc_id = data.aws_vpc.main.id
   private_subnets = data.aws_subnets.private.ids
-  alb_tg = module.alb.alb_tg
-  alb_sg = module.alb.alb_sg
+  alb_tg_arn = module.alb.alb_tg_arn
+  alb_sg_id = module.alb.alb_sg_id
 }
