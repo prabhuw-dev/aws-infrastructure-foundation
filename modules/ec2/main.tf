@@ -33,7 +33,7 @@ resource "aws_security_group" "ec2_sg" {
   vpc_id = var.vpc_id
 
   ingress {
-    protocol = "HTTP"
+    protocol = "tcp"
     from_port = 80
     to_port = 80
     security_groups = [var.alb_sg_id]
