@@ -17,11 +17,11 @@ resource "aws_alb_target_group" "alb_tg" {
     enabled = true
     path = "/"
     port = "80"
-    protocol = "tcp"
+    protocol = "HTTP"
     interval = 30
     timeout = 5
     healthy_threshold = 1
-    unhealthy_threshold = 0
+    unhealthy_threshold = 2
     matcher = "200"
   }
 }
@@ -58,6 +58,7 @@ resource "aws_security_group" "alb_sg" {
     protocol = "tcp"
     from_port = 22
     to_port = 22
+    cidr_blocks = [var.my_ip]
   }
 
   egress {

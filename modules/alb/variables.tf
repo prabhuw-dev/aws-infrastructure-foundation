@@ -14,3 +14,8 @@ variable "internet_cidr_block" {
   type = string
   default = "0.0.0.0/0"
 }
+
+variable "my_ip" {
+  type = string
+  default = "122.171.18.72"
+}

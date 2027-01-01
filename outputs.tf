@@ -35,11 +35,11 @@ output "availibility_zones" {
 }
 
 output "public_subnets" {
-  value = data.aws_subnets.public
+  value = aws_subnet.public
 }
 
 output "private_subnets" {
-  value = data.aws_subnets.private
+  value = aws_subnet.private
 }
 
 output "alb_tg_arn" {
