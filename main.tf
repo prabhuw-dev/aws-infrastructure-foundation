@@ -18,7 +18,7 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "PublicSubnet"
+    Name = "public-subnet-${each.key}"
   }
 }
 
@@ -29,7 +29,7 @@ resource "aws_subnet" "private" {
   cidr_block = cidrsubnet(aws_vpc.main.cidr_block, 4, index(local.azs, each.key) + length(local.azs))
 
   tags = {
-    Name = "PrivateSubnet"
+    Name = "private-subnet-${each.key}"
   }
 }
 
@@ -48,7 +48,7 @@ resource "aws_route_table" "public_rt" {
   }
 
   tags = {
-    Name = "PublicRouteTable"
+    Name = "public-route-table"
   }
 }
 
@@ -62,7 +62,7 @@ resource "aws_route_table" "private_rt" {
   }
 
   tags = {
-    Name = "PrivateRouteTable"
+    Name = "private-route-table"
   }
 
 }
